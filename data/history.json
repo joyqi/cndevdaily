@@ -2350,5 +2350,13 @@
     "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
     "source": "hackernews",
     "summary": "最近有人查了 Hugging Face 上三百多万个公开模型仓库，发现五个模型文件里藏了能远程控制电脑的木马。它塞在模型数据的末尾，加载模型时根本读不到那段，杀毒软件也扫不出来，已经有两千多次下载。本地跑大模型的人可以看看怎么自查。"
+  },
+  {
+    "date": "2026-11-30",
+    "articleId": "lobsters-jdzzdn",
+    "title": "A decades-old bug in Knuth's long division",
+    "url": "https://kolja.rs/algorithm-d/",
+    "source": "lobsters",
+    "summary": "《计算机程序设计艺术》里那条长除法算法，被当成标准用了好几十年。有人为面试练手写大整数运算，想把书里的证明自己证一遍，没证成，倒凑出一个反例：某些输入下它会算错，后来还在一个主流编译器里发现同类问题。教科书被这样翻出来，挺有意思。"
   }
 ]
