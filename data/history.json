@@ -2358,5 +2358,13 @@
     "url": "https://kolja.rs/algorithm-d/",
     "source": "lobsters",
     "summary": "《计算机程序设计艺术》里那条长除法算法，被当成标准用了好几十年。有人为面试练手写大整数运算，想把书里的证明自己证一遍，没证成，倒凑出一个反例：某些输入下它会算错，后来还在一个主流编译器里发现同类问题。教科书被这样翻出来，挺有意思。"
+  },
+  {
+    "date": "2026-12-01",
+    "articleId": "hn-50699217",
+    "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+    "url": "https://weights-as-code.pages.dev/",
+    "source": "hackernews",
+    "summary": "一位研究者让大模型写了个程序，把几百亿词的文本统计做成一堆固定的查找表，占了模型存储的九成七；这部分完全不训练，只训练读取它的一亿参数小网络。规模相同的常规模型预测文本出错率高 11%，事后补新事实也不用重训，一条十几毫秒。"
   }
 ]
