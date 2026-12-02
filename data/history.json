@@ -2366,5 +2366,13 @@
     "url": "https://weights-as-code.pages.dev/",
     "source": "hackernews",
     "summary": "一位研究者让大模型写了个程序，把几百亿词的文本统计做成一堆固定的查找表，占了模型存储的九成七；这部分完全不训练，只训练读取它的一亿参数小网络。规模相同的常规模型预测文本出错率高 11%，事后补新事实也不用重训，一条十几毫秒。"
+  },
+  {
+    "date": "2026-12-02",
+    "articleId": "lobsters-5kmyma",
+    "title": "The Big List of Slop",
+    "url": "https://ohadravid.github.io/posts/2026-11-list-of-slop/",
+    "source": "lobsters",
+    "summary": "大模型写的代码有个共同点：能跑，但没人说得清为什么这么写。有人把这些毛病整理成清单，还按危险程度排了序，头一条就是把网络连接和一把锁硬塞进同一个类。如今带 AI 写代码的人，可以拿它对照。"
   }
 ]
