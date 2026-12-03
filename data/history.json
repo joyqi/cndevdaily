@@ -2374,5 +2374,13 @@
     "url": "https://ohadravid.github.io/posts/2026-11-list-of-slop/",
     "source": "lobsters",
     "summary": "大模型写的代码有个共同点：能跑，但没人说得清为什么这么写。有人把这些毛病整理成清单，还按危险程度排了序，头一条就是把网络连接和一把锁硬塞进同一个类。如今带 AI 写代码的人，可以拿它对照。"
+  },
+  {
+    "date": "2026-12-03",
+    "articleId": "hn-50740535",
+    "title": "Agent Harnesses Need Their eBPF",
+    "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+    "source": "hackernews",
+    "summary": "AI 编程助手能不能自己改自己的执行策略，听着不太让人放心。有人给它加了一道关卡：改动先自动验证，通过了才生效。一次二十万字规模的长任务里，原本跑两次都中途放弃，加了关卡后两次都跑完。"
   }
 ]
