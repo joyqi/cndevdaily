@@ -2382,5 +2382,13 @@
     "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
     "source": "hackernews",
     "summary": "AI 编程助手能不能自己改自己的执行策略，听着不太让人放心。有人给它加了一道关卡：改动先自动验证，通过了才生效。一次二十万字规模的长任务里，原本跑两次都中途放弃，加了关卡后两次都跑完。"
+  },
+  {
+    "date": "2026-12-07",
+    "articleId": "hn-50779419",
+    "title": "The bitter lesson for agent memory",
+    "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+    "source": "hackernews",
+    "summary": "给 AI 做记忆，常见做法是专门搭一套系统，把过去的经历压缩整理好再存起来。有人反过来试：只留一份不能改的完整操作记录，要用时让它自己去查。几个考验记性的公开测试里，这个笨办法跟专门系统打平甚至更好，挺反直觉。"
   }
 ]
