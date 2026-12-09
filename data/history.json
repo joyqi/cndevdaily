@@ -2398,5 +2398,13 @@
     "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
     "source": "hackernews",
     "summary": "前两天 oss-security 邮件列表上挂出一个 Linux 内核漏洞：本机随便一个普通账号，就能把别的服务正在监听的端口抢过来，连流量一并收走。根子在 2017 年一次提速改动里，任何配置都挡不住，除了升级内核没别的办法。"
+  },
+  {
+    "date": "2026-12-09",
+    "articleId": "lobsters-8fy0mt",
+    "title": "Finding a zero-day RCE in Zoom's custom video codec",
+    "url": "https://mrbruh.com/zoom/",
+    "source": "lobsters",
+    "summary": "有人看到安全团队用 AI 一天就在 Zoom 里找出了漏洞，不服气，干脆自己动手试。他连着四天、六十多个小时手工翻 Zoom 的视频解码代码，也找到一个还没修的、能让攻击者远程执行代码的漏洞。有意思的是，这次人没输。"
   }
 ]
