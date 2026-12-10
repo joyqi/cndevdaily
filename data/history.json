@@ -2406,5 +2406,13 @@
     "url": "https://mrbruh.com/zoom/",
     "source": "lobsters",
     "summary": "有人看到安全团队用 AI 一天就在 Zoom 里找出了漏洞，不服气，干脆自己动手试。他连着四天、六十多个小时手工翻 Zoom 的视频解码代码，也找到一个还没修的、能让攻击者远程执行代码的漏洞。有意思的是，这次人没输。"
+  },
+  {
+    "date": "2026-12-10",
+    "articleId": "hn-50823377",
+    "title": "Theta – A foundation model trained on neural network weights directly",
+    "url": "https://weightspacelabs.ai/theta/",
+    "source": "hackernews",
+    "summary": "Weight Space Labs 发布了一个模型，训练材料是五万个已经训好的神经网络，能把任意网络压成一段向量，也能从向量还原出能用的参数。直接在这个向量空间里训练一个小的图像分类网络，达到同样准确率，步数少了一半多。"
   }
 ]
