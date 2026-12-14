@@ -2414,5 +2414,13 @@
     "url": "https://weightspacelabs.ai/theta/",
     "source": "hackernews",
     "summary": "Weight Space Labs 发布了一个模型，训练材料是五万个已经训好的神经网络，能把任意网络压成一段向量，也能从向量还原出能用的参数。直接在这个向量空间里训练一个小的图像分类网络，达到同样准确率，步数少了一半多。"
+  },
+  {
+    "date": "2026-12-14",
+    "articleId": "hn-50876644",
+    "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+    "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
+    "source": "hackernews",
+    "summary": "波兰一位开发者对着十年前买的智能音箱说话，语音经网络转到他家里的苹果电脑上，由 AI 接手写代码。三周后，他老家那座小城变成一款能走能飞的开放世界游戏，头一周有上千名本地人进去试玩。"
   }
 ]
