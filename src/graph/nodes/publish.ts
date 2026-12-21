@@ -1,4 +1,5 @@
 import { publishToMastodon } from '../../services/mastodon.js';
+import { publishToTelegram } from '../../services/telegram.js';
 import { publishToX } from '../../services/typefully.js';
 import { addToHistory } from '../../utils/history.js';
 import { fitXText } from '../../utils/xlength.js';
@@ -42,6 +43,25 @@ async function publishX(content: string, date: string): Promise<string> {
   }
 }
 
+async function publishTelegram(content: string): Promise<string> {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHANNEL_ID;
+
+  if (!botToken || !chatId) {
+    console.log('   ⚠️ 未配置 Telegram，跳过发布');
+    return '';
+  }
+
+  try {
+    const url = await publishToTelegram(content, botToken, chatId);
+    console.log(`   ✅ Telegram 发布成功：${url}`);
+    return url;
+  } catch (error) {
+    console.error(`   ❌ Telegram 发布失败：${error}`);
+    return '';
+  }
+}
+
 export async function publishNode(
   state: GraphStateType
 ): Promise<Partial<GraphStateType>> {
@@ -66,19 +86,20 @@ export async function publishNode(
   if (process.env.DRY_RUN === 'true') {
     console.log('   🧪 DRY_RUN 模式，跳过发布');
     console.log('   ⏭️ 未成功发布，不写入历史记录');
-    return { publishedUrl: '', publishedXUrl: '' };
+    return { publishedUrl: '', publishedXUrl: '', publishedTelegramUrl: '' };
   }
 
-  // 两个平台互不阻塞
-  const [publishedUrl, publishedXUrl] = await Promise.all([
+  // 三个渠道互不阻塞
+  const [publishedUrl, publishedXUrl, publishedTelegramUrl] = await Promise.all([
     publishMastodon(publishContent),
     publishX(xContent, date),
+    publishTelegram(publishContent),
   ]);
 
-  // 任一平台真正发布成功才写入历史，避免：
+  // 任一渠道真正发布成功才写入历史，避免：
   // 1. 本地 dev/DRY_RUN 测试把文章永久标记为"已发布"
   // 2. 线上发布全部失败后文章永远不再被推荐
-  if (publishedUrl || publishedXUrl) {
+  if (publishedUrl || publishedXUrl || publishedTelegramUrl) {
     await addToHistory({
       date,
       articleId: winner.id,
@@ -92,5 +113,5 @@ export async function publishNode(
     console.log('   ⏭️ 未成功发布，不写入历史记录');
   }
 
-  return { publishedUrl, publishedXUrl };
+  return { publishedUrl, publishedXUrl, publishedTelegramUrl };
 }

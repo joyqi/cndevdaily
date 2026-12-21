@@ -30,6 +30,10 @@ async function main() {
     if (result.publishedXUrl) {
       console.log(`\n𝕏 X：${result.publishedXUrl}`);
     }
+
+    if (result.publishedTelegramUrl) {
+      console.log(`\n📨 Telegram：${result.publishedTelegramUrl}`);
+    }
   } catch (error) {
     console.error('❌ 运行出错：', error);
     process.exit(1);

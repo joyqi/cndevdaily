@@ -37,6 +37,11 @@ export const GraphState = Annotation.Root({
     reducer: (_, b) => b,
     default: () => '',
   }),
+  // Telegram 频道消息链接
+  publishedTelegramUrl: Annotation<string>({
+    reducer: (_, b) => b,
+    default: () => '',
+  }),
 });
 
 export type GraphStateType = typeof GraphState.State;
