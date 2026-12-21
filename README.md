@@ -23,7 +23,7 @@
 ## AI 主编
 
 主编 **Joyqi** 负责最终选文与推荐语撰写，风格真诚沉稳、不说空话套话。
-推荐语参考阮一峰分享链接的平实口吻：就事论事讲清楚"这是什么、它做了什么"，开头每篇各不相同，不喊口号、不写"值得一读"。
+推荐语用分享链接时的平实口吻：就事论事讲清楚"这是什么、它做了什么"，开头每篇各不相同，不喊口号、不写"值得一读"。
 文风质量由独立的 AI 评审（flash 级模型）扮演零背景读者把关，所有规则（套话词、AI 句式、论文腔、黑话、长度、Markdown 等）都在评审 prompt 里判断，代码不做文本匹配。
 内容打分对 AI 方向（AI 开发、LLM、Agent、AI 工具链等）做适度加权，选文与遗珠挑选都会稍微偏向 AI 内容。
 
@@ -87,28 +87,11 @@ pnpm test
 
 每天在 **UTC 05:00（北京时间 13:00）** 发布，任何一天只发一条。
 
-- **唯一触发源**：外部定时器（cron-job.org）在 UTC 05:00 调用 GitHub API 触发 `workflow_dispatch`。workflow 没有 `schedule` cron——GitHub 的 cron 在整点高峰会被延迟数小时，不能用来准点发布。
+- **定时触发**：GitHub Actions 自带的 `schedule` cron（`0 5 * * *`）每天 UTC 05:00 触发一次；workflow 也保留了 `workflow_dispatch`，可以手动运行。
 - **每日去重**：启动时如果 `data/history.json` 里已有当天（UTC 日期）的记录，打印"今天已发布，跳过"并正常退出。`DRY_RUN` 时不做这个判断，本地可以重复跑。
 - **串行执行**：workflow 的 `concurrency` 保证同一时刻只有一个 run，排队的 run 会看到前一个 run 提交的 history，从而被去重跳过。
 
-### 配置外部定时器（以 cron-job.org 为例）
-
-1. 在 GitHub 创建 fine-grained personal access token：Repository access 只选 `joyqi/cndevdaily`，Permissions 只给 **Actions: Read and write**。
-2. 在 cron-job.org 新建任务：
-   - URL：`https://api.github.com/repos/joyqi/cndevdaily/actions/workflows/daily.yml/dispatches`
-   - 方法：`POST`
-   - 请求头：
-     - `Authorization: Bearer <上一步的 token>`
-     - `Accept: application/vnd.github+json`
-     - `Content-Type: application/json`
-   - 请求体：`{"ref":"main"}`
-   - 时间：每天 05:00，时区选 **UTC**
-   - 打开失败通知（成功时 GitHub 返回 `204 No Content`）
-3. 可以先在 cron-job.org 点 "Test run"，然后去 Actions 页面确认出现一次 `workflow_dispatch` 运行；当天已发过的话它会直接跳过。
-
-### 外部定时器失败时
-
-没有任何兜底触发：如果外部定时器失败（token 过期、cron-job.org 故障等），当天就不会发布。cron-job.org 的失败通知是唯一信号，收到后去仓库 Actions 页面选择 Daily DevNews，手动点 **Run workflow** 补发。
+> GitHub 的 cron 在高峰时段可能延迟几分钟到几小时，所以实际发布时间不一定准点。如果某天漏发，去仓库 Actions 页面选择 **Daily DevNews**，点 **Run workflow** 手动补发；当天已经发过的话，迟到的定时运行或手动运行都会被每日去重跳过。
 
 ## 目录结构
 
