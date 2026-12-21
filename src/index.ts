@@ -27,10 +27,6 @@ async function main() {
       console.log(`\n🦣 Mastodon：${result.publishedUrl}`);
     }
 
-    if (result.publishedXUrl) {
-      console.log(`\n𝕏 X：${result.publishedXUrl}`);
-    }
-
     if (result.publishedTelegramUrl) {
       console.log(`\n📨 Telegram：${result.publishedTelegramUrl}`);
     }
