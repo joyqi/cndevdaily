@@ -2422,5 +2422,13 @@
     "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
     "source": "hackernews",
     "summary": "波兰一位开发者对着十年前买的智能音箱说话，语音经网络转到他家里的苹果电脑上，由 AI 接手写代码。三周后，他老家那座小城变成一款能走能飞的开放世界游戏，头一周有上千名本地人进去试玩。"
+  },
+  {
+    "date": "2026-12-21",
+    "articleId": "hn-50980867",
+    "title": "I got a live feed of everyone's Gemini chat titles",
+    "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+    "source": "hackernews",
+    "summary": "退出登录、不带任何凭证，发四个请求，就能收到别人 Gemini 聊天的标题实时更新，有人真这么试了。问题出在后台任务推送的订阅权限上，做后端权限设计的可以看看这个查法。"
   }
 ]
