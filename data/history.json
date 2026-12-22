@@ -2430,5 +2430,13 @@
     "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
     "source": "hackernews",
     "summary": "退出登录、不带任何凭证，发四个请求，就能收到别人 Gemini 聊天的标题实时更新，有人真这么试了。问题出在后台任务推送的订阅权限上，做后端权限设计的可以看看这个查法。"
+  },
+  {
+    "date": "2026-12-22",
+    "articleId": "hn-51005287",
+    "title": "A Language Model Built by Hand",
+    "url": "https://www.vals.ai/research/hand-built-language-model",
+    "source": "hackernews",
+    "summary": "模型里的参数通常靠数据训练出来，这次一个都不许训练，全靠手写。一队 AI 助手花了 73 小时，拼出一千多层的 Transformer，压缩维基百科文本时每字节比 7-Zip 还省。"
   }
 ]
