@@ -1,3 +1,4 @@
+import { publishToX } from '../../services/buffer.js';
 import { publishToMastodon } from '../../services/mastodon.js';
 import { publishToTelegram } from '../../services/telegram.js';
 import { addToHistory } from '../../utils/history.js';
@@ -41,6 +42,25 @@ async function publishTelegram(content: string): Promise<string> {
   }
 }
 
+async function publishX(content: string): Promise<string> {
+  const apiKey = process.env.BUFFER_API_KEY;
+  const channelId = process.env.BUFFER_CHANNEL_ID;
+
+  if (!apiKey || !channelId) {
+    console.log('   ⚠️ 未配置 Buffer，跳过发布到 X');
+    return '';
+  }
+
+  try {
+    const url = await publishToX(content, apiKey, channelId);
+    console.log(`   ✅ X 发布成功：${url}`);
+    return url;
+  } catch (error) {
+    console.error(`   ❌ X 发布失败：${error}`);
+    return '';
+  }
+}
+
 export async function publishNode(
   state: GraphStateType
 ): Promise<Partial<GraphStateType>> {
@@ -60,19 +80,20 @@ export async function publishNode(
   if (process.env.DRY_RUN === 'true') {
     console.log('   🧪 DRY_RUN 模式，跳过发布');
     console.log('   ⏭️ 未成功发布，不写入历史记录');
-    return { publishedUrl: '', publishedTelegramUrl: '' };
+    return { publishedUrl: '', publishedTelegramUrl: '', publishedXUrl: '' };
   }
 
-  // 两个渠道互不阻塞
-  const [publishedUrl, publishedTelegramUrl] = await Promise.all([
+  // 三个渠道互不阻塞
+  const [publishedUrl, publishedTelegramUrl, publishedXUrl] = await Promise.all([
     publishMastodon(publishContent),
     publishTelegram(publishContent),
+    publishX(publishContent),
   ]);
 
   // 任一渠道真正发布成功才写入历史，避免：
   // 1. 本地 dev/DRY_RUN 测试把文章永久标记为"已发布"
   // 2. 线上发布全部失败后文章永远不再被推荐
-  if (publishedUrl || publishedTelegramUrl) {
+  if (publishedUrl || publishedTelegramUrl || publishedXUrl) {
     await addToHistory({
       date,
       articleId: winner.id,
@@ -86,5 +107,5 @@ export async function publishNode(
     console.log('   ⏭️ 未成功发布，不写入历史记录');
   }
 
-  return { publishedUrl, publishedTelegramUrl };
+  return { publishedUrl, publishedTelegramUrl, publishedXUrl };
 }

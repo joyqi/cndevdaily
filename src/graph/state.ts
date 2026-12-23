@@ -37,6 +37,11 @@ export const GraphState = Annotation.Root({
     reducer: (_, b) => b,
     default: () => '',
   }),
+  // X 推文链接（经 Buffer 发布）
+  publishedXUrl: Annotation<string>({
+    reducer: (_, b) => b,
+    default: () => '',
+  }),
 });
 
 export type GraphStateType = typeof GraphState.State;

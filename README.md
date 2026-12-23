@@ -15,7 +15,7 @@
 3. **内容评估** - 抓取全部候选正文，逐篇基于**真实内容**打分（新颖度 / 实用性 / 深度 / 相关性 / AI 相关度），并行执行。AI 相关度会适度加权，让 AI 方向的内容更容易被选上
 4. **主编终选** - 从内容打分 Top 3 中选出一篇今日推荐，并给出选中理由（价值相当时偏向 AI 方向）
 5. **撰写推荐语** - 以主编 **Joyqi** 的声音写 120 字以内的推荐语，由独立的 AI 评审扮演目标读者把关文风（套话、AI 句式、论文腔、黑话、长度等），不合格自动重写
-6. **发布** - 同一份推荐语同时发布到 Mastodon 与 Telegram 频道，两个渠道互不阻塞，任一成功即写入历史
+6. **发布** - 同一份推荐语同时发布到 Mastodon、Telegram 频道与 X（经 Buffer API，立即发布），三个渠道互不阻塞，任一成功即写入历史
 
 > 相比"多角色讨论"，这套流程去掉了高成本低收益的 AI 角色辩论，把预算花在刀刃上：
 > 用社区热度做粗筛（免费），用真实正文做精评（可靠），用"遗珠机制"弥补热度的盲区，把最好的 prompt 留给最终推荐语（决定观感）。
@@ -46,12 +46,14 @@ cp .env.example .env
 - `MASTODON_ACCESS_TOKEN` - Mastodon 访问令牌
 - `TELEGRAM_BOT_TOKEN` - Telegram bot token，从 @BotFather 获取（可选，未配置则跳过 Telegram）
 - `TELEGRAM_CHANNEL_ID` - Telegram 频道 `@username` 或 `-100...` 数字 ID，bot 需为频道管理员（可选）
+- `BUFFER_API_KEY` - Buffer API key，在 [publish.buffer.com/settings/api](https://publish.buffer.com/settings/api) 创建，会过期（默认 30 天）（可选，未配置则跳过 X）
+- `BUFFER_CHANNEL_ID` - X 账号在 Buffer 中的 channel id（可选）
 
 ### 本地运行
 
 ```bash
 pnpm install
-pnpm dev  # DRY_RUN 模式，不发布到 Mastodon 和 Telegram
+pnpm dev  # DRY_RUN 模式，不发布到 Mastodon、Telegram 和 X
 ```
 
 ### 构建
@@ -80,6 +82,8 @@ pnpm test
 - `MASTODON_ACCESS_TOKEN`
 - `TELEGRAM_BOT_TOKEN`（可选）
 - `TELEGRAM_CHANNEL_ID`（可选）
+- `BUFFER_API_KEY`（可选）
+- `BUFFER_CHANNEL_ID`（可选）
 
 发布时刻见下一节。
 
@@ -101,7 +105,7 @@ cndevdaily/
 │   ├── agents/             # AI 主编：editor（打分/终选/遗珠）、writer（推荐语写作+评审）、personas（主编人设）
 │   ├── graph/              # LangGraph 工作流
 │   │   └── nodes/          # fetch → selectCandidates → evaluate → write → publish
-│   ├── services/           # 外部服务（HN / Lobsters / 抓取 / Mastodon / Telegram）
+│   ├── services/           # 外部服务（HN / Lobsters / 抓取 / Mastodon / Telegram / Buffer）
 │   ├── types/              # 类型定义
 │   └── utils/              # 工具函数（历史、LLM、排序、重试、运行记录）
 ├── scripts/                # 写作模型对比工具
