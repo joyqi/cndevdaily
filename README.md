@@ -104,7 +104,7 @@ pnpm test
 cd worker && pnpm install && cf deploy
 ```
 
-Worker 需要名为 `GITHUB_TOKEN` 的 secret：一个只授权本仓库、权限为 Actions: read and write 的 fine-grained PAT。
+Worker 需要名为 `GITHUB_TOKEN` 的 secret：一个只授权本仓库、权限为 Actions: read and write 的 fine-grained PAT。首次部署时 Worker 尚不存在，必须用 `cf deploy --secrets-file <文件>` 一并上传（文件内容为 `GITHUB_TOKEN=...`，放在仓库外，用完删除）；之后重新部署会沿用已有的 secret。
 
 ## 目录结构
 
