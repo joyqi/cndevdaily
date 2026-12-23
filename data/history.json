@@ -2438,5 +2438,13 @@
     "url": "https://www.vals.ai/research/hand-built-language-model",
     "source": "hackernews",
     "summary": "模型里的参数通常靠数据训练出来，这次一个都不许训练，全靠手写。一队 AI 助手花了 73 小时，拼出一千多层的 Transformer，压缩维基百科文本时每字节比 7-Zip 还省。"
+  },
+  {
+    "date": "2026-12-23",
+    "articleId": "lobsters-vvmqgf",
+    "title": "tufazip: Learning to Compress a Billion Bytes of Wikipedia",
+    "url": "https://tufalabs.ai/research/tufazip/",
+    "source": "lobsters",
+    "summary": "十亿字节的维基百科，被一个叫 tufazip 的项目压到 105 MB，连模型自身的大小都算在里面，还在跑了二十多年的文本压缩基准上排到第二。压缩和解压两头各自边做边学，不用把整套模型参数传过去。"
   }
 ]
