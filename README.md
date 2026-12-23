@@ -91,11 +91,20 @@ pnpm test
 
 每天在 **UTC 05:00（北京时间 13:00）** 发布，任何一天只发一条。
 
-- **定时触发**：GitHub Actions 自带的 `schedule` cron（`0 5 * * *`）每天 UTC 05:00 触发一次；workflow 也保留了 `workflow_dispatch`，可以手动运行。
+- **定时触发**：Cloudflare Worker `cndevdaily-dispatch`（代码在 `worker/`）的 Cron Trigger（`0 5 * * *`）每天 UTC 05:00 调用 GitHub API，触发 workflow 的 `workflow_dispatch`。不使用 GitHub Actions 自带的 `schedule` cron，因为它在高峰时段会延迟数小时。
+- **手动运行**：在仓库 Actions 页面选择 **Daily DevNews**，点 **Run workflow**，可用于漏发时补发。
 - **每日去重**：启动时如果 `data/history.json` 里已有当天（UTC 日期）的记录，打印"今天已发布，跳过"并正常退出。`DRY_RUN` 时不做这个判断，本地可以重复跑。
 - **串行执行**：workflow 的 `concurrency` 保证同一时刻只有一个 run，排队的 run 会看到前一个 run 提交的 history，从而被去重跳过。
 
-> GitHub 的 cron 在高峰时段可能延迟几分钟到几小时，所以实际发布时间不一定准点。如果某天漏发，去仓库 Actions 页面选择 **Daily DevNews**，点 **Run workflow** 手动补发；当天已经发过的话，迟到的定时运行或手动运行都会被每日去重跳过。
+> Cloudflare 的 Cron Trigger 通常在一分钟左右内触发，但不是严格的实时保证。如果某天漏发，按上面的方式手动补发；当天已经发过的话，多余的运行会被每日去重跳过。
+
+重新部署 Worker：
+
+```bash
+cd worker && pnpm install && cf deploy
+```
+
+Worker 需要名为 `GITHUB_TOKEN` 的 secret：一个只授权本仓库、权限为 Actions: read and write 的 fine-grained PAT。
 
 ## 目录结构
 
@@ -110,6 +119,7 @@ cndevdaily/
 │   └── utils/              # 工具函数（历史、LLM、排序、重试、运行记录）
 ├── scripts/                # 写作模型对比工具
 ├── tests/                  # 单元测试（vitest）
+├── worker/                 # Cloudflare Worker：定时触发每日发布
 ├── data/                   # 历史记录
 ├── discussions/            # 每日运行记录存档
 └── .github/workflows/      # GitHub Actions

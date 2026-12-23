@@ -1,9 +1,8 @@
 name: Daily DevNews
 
 on:
-  # 定时触发：GitHub cron 每天 UTC 05:00（北京时间 13:00）；workflow_dispatch 用于手动补发（见 README「发布时间」）
-  schedule:
-    - cron: '0 5 * * *'
+  # 定时触发：worker/ 里的 Cloudflare Worker Cron Trigger 每天 UTC 05:00（北京时间 13:00）调用 GitHub API 触发 workflow_dispatch；
+  # 也可以手动运行补发（见 README「发布时间」）
   workflow_dispatch:
 
 concurrency:
