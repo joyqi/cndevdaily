@@ -2446,5 +2446,13 @@
     "url": "https://tufalabs.ai/research/tufazip/",
     "source": "lobsters",
     "summary": "十亿字节的维基百科，被一个叫 tufazip 的项目压到 105 MB，连模型自身的大小都算在里面，还在跑了二十多年的文本压缩基准上排到第二。压缩和解压两头各自边做边学，不用把整套模型参数传过去。"
+  },
+  {
+    "date": "2026-12-24",
+    "articleId": "lobsters-pejtxv",
+    "title": "The Rising Cost of Securing hyper",
+    "url": "https://seanmonstar.com/blog/rising-cost-of-hyper-security/",
+    "source": "lobsters",
+    "summary": "一个开源项目的维护者今年被安全报告淹了：86 份里只有一份够得上发正式公告，其余多是模型批量生成的误报。十一月一天最多来了 12 份，出门度假还攒下 8 份，回来照样得逐条核实、回复。看完有点替他累。"
   }
 ]
