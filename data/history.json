@@ -2454,5 +2454,13 @@
     "url": "https://seanmonstar.com/blog/rising-cost-of-hyper-security/",
     "source": "lobsters",
     "summary": "一个开源项目的维护者今年被安全报告淹了：86 份里只有一份够得上发正式公告，其余多是模型批量生成的误报。十一月一天最多来了 12 份，出门度假还攒下 8 份，回来照样得逐条核实、回复。看完有点替他累。"
+  },
+  {
+    "date": "2026-12-25",
+    "articleId": "lobsters-qigwbm",
+    "title": "New Floating Point Parsing/Formatting Implementation",
+    "url": "https://ziglang.org/devlog/2026/?2026-12-24#2026-12-24",
+    "source": "lobsters",
+    "summary": "把数字转成字符串、再解析回来，这事容易出错也不快。Zig 语言的标准库换了套实现：高精度数字解析从毫秒级降到纳秒级，代码体积还砍了一半。作者说，费劲的地方在算法之外。"
   }
 ]
