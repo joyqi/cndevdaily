@@ -2462,5 +2462,13 @@
     "url": "https://ziglang.org/devlog/2026/?2026-12-24#2026-12-24",
     "source": "lobsters",
     "summary": "把数字转成字符串、再解析回来，这事容易出错也不快。Zig 语言的标准库换了套实现：高精度数字解析从毫秒级降到纳秒级，代码体积还砍了一半。作者说，费劲的地方在算法之外。"
+  },
+  {
+    "date": "2026-12-26",
+    "articleId": "lobsters-4fbd1w",
+    "title": "backdoor in upstream anacron since Dec 2025",
+    "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+    "source": "lobsters",
+    "summary": "有人审 Debian 软件包时，发现一个每天跑定时任务的小工具 anacron 被塞了后门：提交写着修 bug，却把一段校验值藏进报错文字；只要 /tmp 下出现某个正好 4KB 的文件，就以 root 权限执行它。用它的机器最好查下版本。"
   }
 ]
