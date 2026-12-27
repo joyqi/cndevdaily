@@ -2470,5 +2470,13 @@
     "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
     "source": "lobsters",
     "summary": "有人审 Debian 软件包时，发现一个每天跑定时任务的小工具 anacron 被塞了后门：提交写着修 bug，却把一段校验值藏进报错文字；只要 /tmp 下出现某个正好 4KB 的文件，就以 root 权限执行它。用它的机器最好查下版本。"
+  },
+  {
+    "date": "2026-12-27",
+    "articleId": "hn-51062875",
+    "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+    "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+    "source": "hackernews",
+    "summary": "有人把能在 48GB 笔记本上跑的开源小模型和最强模型排了条趋势线：平均晚 11 个月，写代码和理科推理只差五到七个月，可不联网靠记忆答事实仍差两年多。本地部署哪些事现在能干、哪些还得再等等，这组数字挺有用。"
   }
 ]
