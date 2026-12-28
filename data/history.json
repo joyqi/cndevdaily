@@ -2478,5 +2478,13 @@
     "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
     "source": "hackernews",
     "summary": "有人把能在 48GB 笔记本上跑的开源小模型和最强模型排了条趋势线：平均晚 11 个月，写代码和理科推理只差五到七个月，可不联网靠记忆答事实仍差两年多。本地部署哪些事现在能干、哪些还得再等等，这组数字挺有用。"
+  },
+  {
+    "date": "2026-12-28",
+    "articleId": "hn-51079145",
+    "title": "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
+    "url": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/",
+    "source": "hackernews",
+    "summary": "一台只有 128GB 内存的机器，跑 510GB 的大模型。作者把常用的部分留在内存，其余从硬盘读，再把模型参数压小、一次多猜几个词，每秒出词从 8.4 提到 37.3 个。做法挺实在：反复量哪一步最慢，然后改它，本地想跑大模型的人可以照着试。"
   }
 ]
