@@ -2486,5 +2486,13 @@
     "url": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/",
     "source": "hackernews",
     "summary": "一台只有 128GB 内存的机器，跑 510GB 的大模型。作者把常用的部分留在内存，其余从硬盘读，再把模型参数压小、一次多猜几个词，每秒出词从 8.4 提到 37.3 个。做法挺实在：反复量哪一步最慢，然后改它，本地想跑大模型的人可以照着试。"
+  },
+  {
+    "date": "2026-12-29",
+    "articleId": "hn-51093851",
+    "title": "Check if Claude Desktop's hidden device check ran on your computer",
+    "url": "https://github.com/LayoutXML/Umber-Finch-check",
+    "source": "hackernews",
+    "summary": "这两天 Claude 桌面版被查出藏了个能由服务器远程开启的模块，会收集电脑信息。作者写了个只读脚本，翻本机记录看它在你机器上走到哪一步；也提醒了，查不到痕迹不代表没发生。"
   }
 ]
