@@ -2494,5 +2494,13 @@
     "url": "https://github.com/LayoutXML/Umber-Finch-check",
     "source": "hackernews",
     "summary": "这两天 Claude 桌面版被查出藏了个能由服务器远程开启的模块，会收集电脑信息。作者写了个只读脚本，翻本机记录看它在你机器上走到哪一步；也提醒了，查不到痕迹不代表没发生。"
+  },
+  {
+    "date": "2026-12-30",
+    "articleId": "hn-51109070",
+    "title": "A 26-year-old glibc bug that gives you root without a password",
+    "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+    "source": "hackernews",
+    "summary": "普通用户在 Linux 上设两个环境变量，再让切换到管理员的命令报个错，靠这句报错就能拿到 root。根子在 1999 年加的一个编码设置，始终没被列进管理员程序该清掉的变量名单，Debian、Ubuntu 等主流系统都中招，多数还没修。"
   }
 ]
