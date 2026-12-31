@@ -2502,5 +2502,13 @@
     "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
     "source": "hackernews",
     "summary": "普通用户在 Linux 上设两个环境变量，再让切换到管理员的命令报个错，靠这句报错就能拿到 root。根子在 1999 年加的一个编码设置，始终没被列进管理员程序该清掉的变量名单，Debian、Ubuntu 等主流系统都中招，多数还没修。"
+  },
+  {
+    "date": "2026-12-31",
+    "articleId": "hn-51120884",
+    "title": "How LLMs work, an intuitive and visual guide",
+    "url": "https://www.jonathanlhuang.com/llms/",
+    "source": "hackernews",
+    "summary": "想搞懂大模型内部怎么运转，可以看这份配图讲解。英文句子 The capital of France is 里，轮到最后一个词时，模型会按不同比例从前面的词里吸收信息：法国占六成，句首的 the 只占半成。"
   }
 ]
